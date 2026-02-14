@@ -43,32 +43,32 @@ export function determineWinner(playerValue, dealerValue, playerBust, dealerBust
  * @param {number} bet - Bet amount (positive integer)
  * @param {string} result - Result from determineWinner
  * @param {boolean} isPlayerBlackjack - true if player has blackjack
- * @returns {number} Payout (positive = winnings, negative = loss, 0 = no change)
+ * @returns {number} Payout (amount to return to player's bankroll)
  * 
- * Payout rules:
- * - Loss (playerBust, dealerWin): -bet
- * - Regular win (playerWin, dealerBust): +bet (1:1)
- * - Blackjack win: +1.5 * bet (1.5:1)
- * - Push: 0
+ * Payout rules (ONLY positive winnings, bet already deducted in placeBet):
+ * - Loss (playerBust, dealerWin): 0 (bet already lost)
+ * - Push: bet (return original bet)
+ * - Regular win (playerWin, dealerBust): bet (return bet + equal winnings = 2x bet total, net +bet)
+ * - Blackjack win: 1.5 * bet (return bet + 1.5x winnings = 2.5x bet total, net +1.5x bet)
  */
 export function calculatePayout(bet, result, isPlayerBlackjack) {
   switch (result) {
-    // Losses
+    // Losses - bet already deducted in placeBet, return 0
     case 'playerBust':
     case 'dealerWin':
-      return -bet
-
-    // Pushes
-    case 'push':
       return 0
 
-    // Wins (1:1 or 1.5:1 for blackjack)
+    // Push - return original bet
+    case 'push':
+      return bet
+
+    // Wins - return bet + winnings
     case 'playerWin':
     case 'dealerBust':
       if (isPlayerBlackjack) {
-        return 1.5 * bet
+        return bet + (1.5 * bet)  // Return bet + 1.5x winnings
       }
-      return bet
+      return bet + bet  // Return bet + equal winnings
 
     // Should not reach here with valid input
     default:

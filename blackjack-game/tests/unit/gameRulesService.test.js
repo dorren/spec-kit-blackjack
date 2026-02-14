@@ -100,75 +100,79 @@ describe('gameRulesService', () => {
   })
 
   describe('calculatePayout(bet, result, isPlayerBlackjack)', () => {
-    describe('loss payouts', () => {
-      it('returns -bet for playerBust', () => {
-        expect(calculatePayout(50, 'playerBust', false)).toBe(-50)
+    describe('loss payouts (0 - bet already deducted)', () => {
+      it('returns 0 for playerBust', () => {
+        expect(calculatePayout(50, 'playerBust', false)).toBe(0)
       })
 
-      it('returns -bet for dealerWin', () => {
-        expect(calculatePayout(50, 'dealerWin', false)).toBe(-50)
+      it('returns 0 for dealerWin', () => {
+        expect(calculatePayout(50, 'dealerWin', false)).toBe(0)
       })
 
-      it('returns -100 for playerBust with 100 bet', () => {
-        expect(calculatePayout(100, 'playerBust', false)).toBe(-100)
+      it('returns 0 for playerBust with 100 bet', () => {
+        expect(calculatePayout(100, 'playerBust', false)).toBe(0)
       })
 
-      it('returns -25 for dealerWin with 25 bet', () => {
-        expect(calculatePayout(25, 'dealerWin', false)).toBe(-25)
-      })
-    })
-
-    describe('regular win payouts (1:1)', () => {
-      it('returns +bet for playerWin without blackjack', () => {
-        expect(calculatePayout(50, 'playerWin', false)).toBe(50)
-      })
-
-      it('returns +bet for dealerBust', () => {
-        expect(calculatePayout(50, 'dealerBust', false)).toBe(50)
-      })
-
-      it('returns +100 for playerWin with 100 bet', () => {
-        expect(calculatePayout(100, 'playerWin', false)).toBe(100)
-      })
-
-      it('returns +25 for dealerBust with 25 bet', () => {
-        expect(calculatePayout(25, 'dealerBust', false)).toBe(25)
+      it('returns 0 for dealerWin with 25 bet', () => {
+        expect(calculatePayout(25, 'dealerWin', false)).toBe(0)
       })
     })
 
-    describe('blackjack payouts (1.5:1)', () => {
-      it('returns +1.5*bet for playerWin with blackjack', () => {
-        expect(calculatePayout(50, 'playerWin', true)).toBe(75)
+    describe('regular win payouts (2x bet - return bet + equal winnings)', () => {
+      it('returns 2*bet for playerWin without blackjack', () => {
+        expect(calculatePayout(50, 'playerWin', false)).toBe(100)
       })
 
-      it('returns +1.5*bet for dealerBust with blackjack', () => {
-        expect(calculatePayout(50, 'dealerBust', true)).toBe(75)
+      it('returns 2*bet for dealerBust', () => {
+        expect(calculatePayout(50, 'dealerBust', false)).toBe(100)
       })
 
-      it('returns 150 for playerWin blackjack with 100 bet', () => {
-        expect(calculatePayout(100, 'playerWin', true)).toBe(150)
+      it('returns 200 for playerWin with 100 bet', () => {
+        expect(calculatePayout(100, 'playerWin', false)).toBe(200)
       })
 
-      it('returns 75 for dealerBust blackjack with 50 bet', () => {
-        expect(calculatePayout(50, 'dealerBust', true)).toBe(75)
-      })
-
-      it('returns 112.5 for playerWin blackjack with 75 bet', () => {
-        expect(calculatePayout(75, 'playerWin', true)).toBeCloseTo(112.5)
+      it('returns 50 for dealerBust with 25 bet', () => {
+        expect(calculatePayout(25, 'dealerBust', false)).toBe(50)
       })
     })
 
-    describe('push payouts (0)', () => {
-      it('returns 0 for push regardless of bet', () => {
-        expect(calculatePayout(50, 'push', false)).toBe(0)
+    describe('blackjack payouts (2.5x bet - return bet + 1.5x winnings)', () => {
+      it('returns 2.5*bet for playerWin with blackjack', () => {
+        expect(calculatePayout(50, 'playerWin', true)).toBe(125)
       })
 
-      it('returns 0 for push with large bet', () => {
-        expect(calculatePayout(500, 'push', false)).toBe(0)
+      it('returns 2.5*bet for dealerBust with blackjack', () => {
+        expect(calculatePayout(50, 'dealerBust', true)).toBe(125)
       })
 
-      it('returns 0 for push with blackjack', () => {
-        expect(calculatePayout(50, 'push', true)).toBe(0)
+      it('returns 250 for playerWin blackjack with 100 bet', () => {
+        expect(calculatePayout(100, 'playerWin', true)).toBe(250)
+      })
+
+      it('returns 125 for dealerBust blackjack with 50 bet', () => {
+        expect(calculatePayout(50, 'dealerBust', true)).toBe(125)
+      })
+
+      it('returns 187.5 for playerWin blackjack with 75 bet', () => {
+        expect(calculatePayout(75, 'playerWin', true)).toBeCloseTo(187.5)
+      })
+    })
+
+    describe('push payouts (return original bet)', () => {
+      it('returns bet for push regardless of bet', () => {
+        expect(calculatePayout(50, 'push', false)).toBe(50)
+      })
+
+      it('returns bet for push with large bet', () => {
+        expect(calculatePayout(500, 'push', false)).toBe(500)
+      })
+
+      it('returns bet for push with blackjack', () => {
+        expect(calculatePayout(50, 'push', true)).toBe(50)
+      })
+
+      it('returns 25 for push with 25 bet', () => {
+        expect(calculatePayout(25, 'push', false)).toBe(25)
       })
     })
 
@@ -177,24 +181,24 @@ describe('gameRulesService', () => {
         const loss1 = calculatePayout(50, 'playerBust', false)
         const loss2 = calculatePayout(50, 'playerBust', true)
         expect(loss1).toBe(loss2)
-        expect(loss1).toBe(-50)
+        expect(loss1).toBe(0)
       })
 
       it('blackjack flag does not affect push', () => {
         const push1 = calculatePayout(50, 'push', false)
         const push2 = calculatePayout(50, 'push', true)
-        expect(push1).toBe(0)
-        expect(push2).toBe(0)
+        expect(push1).toBe(50)
+        expect(push2).toBe(50)
       })
 
       it('high bet amounts scale correctly', () => {
-        expect(calculatePayout(1000, 'playerWin', false)).toBe(1000)
-        expect(calculatePayout(1000, 'playerWin', true)).toBe(1500)
+        expect(calculatePayout(1000, 'playerWin', false)).toBe(2000)
+        expect(calculatePayout(1000, 'playerWin', true)).toBe(2500)
       })
 
       it('low bet amounts work correctly', () => {
-        expect(calculatePayout(1, 'playerWin', false)).toBe(1)
-        expect(calculatePayout(1, 'playerWin', true)).toBe(1.5)
+        expect(calculatePayout(1, 'playerWin', false)).toBe(2)
+        expect(calculatePayout(1, 'playerWin', true)).toBe(2.5)
       })
     })
   })

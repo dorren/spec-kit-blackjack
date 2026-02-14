@@ -27,7 +27,7 @@ describe('GameResult Component', () => {
     it('displays dealer win result', () => {
       const game = {
         result: 'dealerWin',
-        payout: -50,
+        payout: 0,
         playerHand: { value: 18 },
         dealerHand: { value: 20 }
       }
@@ -39,7 +39,7 @@ describe('GameResult Component', () => {
     it('displays push/tie result', () => {
       const game = {
         result: 'push',
-        payout: 0,
+        payout: 50,
         playerHand: { value: 19 },
         dealerHand: { value: 19 }
       }
@@ -51,7 +51,7 @@ describe('GameResult Component', () => {
     it('displays player bust result', () => {
       const game = {
         result: 'playerBust',
-        payout: -50,
+        payout: 0,
         playerHand: { value: 25, isBust: true },
         dealerHand: { value: 18 }
       }
@@ -63,7 +63,7 @@ describe('GameResult Component', () => {
     it('displays dealer bust result', () => {
       const game = {
         result: 'dealerBust',
-        payout: 50,
+        payout: 100,
         playerHand: { value: 20 },
         dealerHand: { value: 25, isBust: true }
       }
@@ -77,25 +77,25 @@ describe('GameResult Component', () => {
     it('displays positive payout for win', () => {
       const game = {
         result: 'playerWin',
-        payout: 50,
+        payout: 100,
         playerHand: { value: 20 },
         dealerHand: { value: 18 }
       }
       render(<GameResult game={game} onPlayAgain={() => {}} />)
 
-      expect(screen.getByText(/\+50|50.*win/i)).toBeInTheDocument()
+      expect(screen.getByText(/\+100|100.*win/i)).toBeInTheDocument()
     })
 
-    it('displays negative payout for loss', () => {
+    it('displays zero payout for loss', () => {
       const game = {
         result: 'playerBust',
-        payout: -50,
+        payout: 0,
         playerHand: { value: 25 },
         dealerHand: { value: 18 }
       }
       render(<GameResult game={game} onPlayAgain={() => {}} />)
 
-      expect(screen.getByText(/-50|50.*loss/i)).toBeInTheDocument()
+      expect(screen.getByText(/0|loss/i)).toBeInTheDocument()
     })
 
     it('displays 0 payout for push', () => {
@@ -113,13 +113,13 @@ describe('GameResult Component', () => {
     it('displays blackjack bonus payout', () => {
       const game = {
         result: 'playerWin',
-        payout: 75,
+        payout: 125,
         playerHand: { value: 21, isBlackjack: true },
         dealerHand: { value: 18 }
       }
       render(<GameResult game={game} onPlayAgain={() => {}} />)
 
-      expect(screen.getByText(/blackjack|75|1\.5/i)).toBeInTheDocument()
+      expect(screen.getByText(/blackjack|125|2\.5/i)).toBeInTheDocument()
     })
   })
 
@@ -127,7 +127,7 @@ describe('GameResult Component', () => {
     it('renders play again button', () => {
       const game = {
         result: 'playerWin',
-        payout: 50,
+        payout: 100,
         playerHand: { value: 20 },
         dealerHand: { value: 18 }
       }
@@ -140,7 +140,7 @@ describe('GameResult Component', () => {
       const onPlayAgain = vi.fn()
       const game = {
         result: 'playerWin',
-        payout: 50,
+        payout: 100,
         playerHand: { value: 20 },
         dealerHand: { value: 18 }
       }
@@ -157,7 +157,7 @@ describe('GameResult Component', () => {
     it('displays final player and dealer values', () => {
       const game = {
         result: 'playerWin',
-        payout: 50,
+        payout: 100,
         playerHand: { value: 21 },
         dealerHand: { value: 19 }
       }
@@ -169,7 +169,7 @@ describe('GameResult Component', () => {
     it('shows blackjack indicator for player blackjack', () => {
       const game = {
         result: 'playerWin',
-        payout: 75,
+        payout: 125,
         playerHand: { value: 21, isBlackjack: true },
         dealerHand: { value: 18 }
       }
