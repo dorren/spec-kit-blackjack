@@ -1,0 +1,545 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90mC:/Users/dorren/work/ai/spec-kit-blackjack/blackjack-game[39m
+
+ [31m❯[39m tests/components/Card.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m tests/components/BettingPhase.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m tests/components/GameTable.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m tests/components/Game.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m tests/components/Controls.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m tests/components/GameResult.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m tests/sanity.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m tests/unit/handService.test.js [2m([22m[2m35 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/unit/deckService.test.js [2m([22m[2m18 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/unit/gameRulesService.test.js [2m([22m[2m51 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/unit/cardService.test.js [2m([22m[2m16 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [31m❯[39m tests/unit/storageService.test.js [2m([22m[2m20 tests[22m[2m | [22m[31m19 failed[39m[2m)[22m[32m 14[2mms[22m[39m
+[31m       [31m×[31m saves session to localStorage[39m[32m 6[2mms[22m[39m
+[31m       [31m×[31m stores data under blackjack_session_[sessionId] key[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m converts object to JSON string[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m preserves all session data properties[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m overwrites existing session with same ID[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m handles complex nested objects[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m returns null if session does not exist[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m returns parsed session data if exists[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m parses JSON string back to object[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m retrieves correct session data among multiple sessions[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m returns null for deleted session[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m handles complex nested objects correctly[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m removes session from localStorage[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m subsequent load returns null[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m deletes correct session among multiple[39m[32m 0[2mms[22m[39m
+       [32m✓[39m handles deleting non-existent session without error[32m 1[2mms[22m[39m
+[31m       [31m×[31m uses correct key format for deletion[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m save → load → modify → save → load cycle[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m handles session persistence across multiple reads[39m[32m 0[2mms[22m[39m
+[31m       [31m×[31m multiple sessions remain independent[39m[32m 0[2mms[22m[39m
+ [31m❯[39m tests/hooks/useGameState.test.js [2m([22m[2m48 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 68[2mms[22m[39m
+       [32m✓[39m returns state with bankroll property[32m 13[2mms[22m[39m
+       [32m✓[39m returns state with initialBankroll property[32m 2[2mms[22m[39m
+       [32m✓[39m returns state with games array[32m 1[2mms[22m[39m
+       [32m✓[39m returns state with statistics object[32m 1[2mms[22m[39m
+       [32m✓[39m returns state with currentGame (initially null)[32m 1[2mms[22m[39m
+       [32m✓[39m returns state with deck property[32m 1[2mms[22m[39m
+       [32m✓[39m returns state with gamePhase property[32m 1[2mms[22m[39m
+       [32m✓[39m returns state with selectedBetAmount property[32m 1[2mms[22m[39m
+       [32m✓[39m returns state with errorMessage property[32m 1[2mms[22m[39m
+       [32m✓[39m returns actions object with required methods[32m 1[2mms[22m[39m
+       [32m✓[39m starts in betting phase[32m 1[2mms[22m[39m
+       [32m✓[39m starts with full bankroll (1000)[32m 1[2mms[22m[39m
+       [32m✓[39m initialBankroll equals starting bankroll[32m 1[2mms[22m[39m
+       [32m✓[39m starts with empty games array[32m 1[2mms[22m[39m
+       [32m✓[39m starts with zero statistics[32m 1[2mms[22m[39m
+       [32m✓[39m creates deck on initialization[32m 1[2mms[22m[39m
+       [32m✓[39m deducts bet from bankroll[32m 2[2mms[22m[39m
+       [32m✓[39m creates currentGame when bet placed[32m 1[2mms[22m[39m
+       [32m✓[39m deals 2 cards to player[32m 1[2mms[22m[39m
+       [32m✓[39m deals 2 cards to dealer[32m 1[2mms[22m[39m
+       [32m✓[39m stores bet amount in game[32m 1[2mms[22m[39m
+       [32m✓[39m transitions to dealing phase[32m 1[2mms[22m[39m
+       [32m✓[39m throws error for invalid bet (0)[32m 1[2mms[22m[39m
+       [32m✓[39m throws error for negative bet[32m 1[2mms[22m[39m
+       [32m✓[39m throws error if bet exceeds bankroll[32m 1[2mms[22m[39m
+       [32m✓[39m throws error for non-integer bet[32m 1[2mms[22m[39m
+[31m       [31m×[31m adds card to player hand[39m[32m 6[2mms[22m[39m
+       [32m✓[39m recalculates hand value after hit[32m 1[2mms[22m[39m
+[31m       [31m×[31m removes card from deck[39m[32m 7[2mms[22m[39m
+[31m       [31m×[31m stays in playerTurn if not bust[39m[32m 2[2mms[22m[39m
+[31m       [31m×[31m auto-stands if player busts[39m[32m 1[2mms[22m[39m
+       [32m✓[39m transitions from playerTurn to dealerTurn or complete[32m 1[2mms[22m[39m
+       [32m✓[39m sets player hand status to stand[32m 1[2mms[22m[39m
+       [32m✓[39m completes dealer play[32m 1[2mms[22m[39m
+       [32m✓[39m calculates result and payout[32m 1[2mms[22m[39m
+       [32m✓[39m updates bankroll with payout[32m 1[2mms[22m[39m
+       [32m✓[39m updates statistics[32m 1[2mms[22m[39m
+       [32m✓[39m archives completed game to games array[32m 1[2mms[22m[39m
+       [32m✓[39m resets to betting phase[32m 1[2mms[22m[39m
+       [32m✓[39m clears currentGame[32m 1[2mms[22m[39m
+       [32m✓[39m clears selectedBetAmount[32m 1[2mms[22m[39m
+       [32m✓[39m reshuffles deck if needed[32m 2[2mms[22m[39m
+       [32m✓[39m resets bankroll to provided amount[32m 1[2mms[22m[39m
+[31m       [31m×[31m resets initialBankroll[39m[32m 1[2mms[22m[39m
+       [32m✓[39m clears games array[32m 1[2mms[22m[39m
+       [32m✓[39m resets statistics to zero[32m 1[2mms[22m[39m
+       [32m✓[39m creates fresh deck[32m 1[2mms[22m[39m
+       [32m✓[39m transitions to betting phase[32m 1[2mms[22m[39m
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/BettingPhase.test.js [ tests/components/BettingPhase.test.js ]
+RollupError: Parse failure: Expression expected
+At file: /tests/components/BettingPhase.test.js:17:13
+  File: /tests/components/BettingPhase.test.js:17:13
+  15 |      it('renders bet input field', () => {
+  16 |        const onBet = vi.fn()
+  17 |        render(<BettingPhase bankroll={1000} onBet={onBet} />)
+     |                               ^
+  18 |        expect(screen.getByRole('textbox')).toBeInTheDocument()
+  19 |      })
+ ❯ getRollupError node_modules/rollup/dist/es/shared/parseAst.js:402:41
+ ❯ convertProgram node_modules/rollup/dist/es/shared/parseAst.js:1108:26
+ ❯ parseAstAsync node_modules/rollup/dist/es/shared/parseAst.js:2094:106
+ ❯ ssrTransformScript node_modules/vite/dist/node/chunks/config.js:15374:9
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22701:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  tests/components/Card.test.js [ tests/components/Card.test.js ]
+RollupError: Parse failure: Expression expected
+At file: /tests/components/Card.test.js:17:13
+  File: /tests/components/Card.test.js:17:13
+  15 |      it('renders card with suit and rank', () => {
+  16 |        const card = { suit: 'Hearts', rank: 'Ace', value: 1, id: 'H-A' }
+  17 |        render(<Card card={card} hidden={false} />)
+     |                               ^
+  18 |  
+  19 |        expect(screen.getByText(/hearts|♥|H/i)).toBeInTheDocument()
+ ❯ getRollupError node_modules/rollup/dist/es/shared/parseAst.js:402:41
+ ❯ convertProgram node_modules/rollup/dist/es/shared/parseAst.js:1108:26
+ ❯ parseAstAsync node_modules/rollup/dist/es/shared/parseAst.js:2094:106
+ ❯ ssrTransformScript node_modules/vite/dist/node/chunks/config.js:15374:9
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22701:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  tests/components/Controls.test.js [ tests/components/Controls.test.js ]
+RollupError: Parse failure: Expression expected
+At file: /tests/components/Controls.test.js:18:13
+  File: /tests/components/Controls.test.js:18:13
+  16 |        const onHit = vi.fn()
+  17 |        const onStand = vi.fn()
+  18 |        render(<Controls onHit={onHit} onStand={onStand} disabled={false} />)
+     |                                ^
+  19 |  
+  20 |        expect(screen.getByRole('button', { name: /hit/i })).toBeInTheDocument()
+ ❯ getRollupError node_modules/rollup/dist/es/shared/parseAst.js:402:41
+ ❯ convertProgram node_modules/rollup/dist/es/shared/parseAst.js:1108:26
+ ❯ parseAstAsync node_modules/rollup/dist/es/shared/parseAst.js:2094:106
+ ❯ ssrTransformScript node_modules/vite/dist/node/chunks/config.js:15374:9
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22701:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  tests/components/Game.test.js [ tests/components/Game.test.js ]
+RollupError: Parse failure: Expression expected
+At file: /tests/components/Game.test.js:17:13
+  File: /tests/components/Game.test.js:17:13
+  16 |      it('renders betting UI initially', () => {
+  17 |        render(<Game />)
+  18 |        expect(screen.getByText(/place.*bet/i)).toBeInTheDocument()
+     |        ^
+  19 |      })
+  20 |  
+ ❯ getRollupError node_modules/rollup/dist/es/shared/parseAst.js:402:41
+ ❯ convertProgram node_modules/rollup/dist/es/shared/parseAst.js:1108:26
+ ❯ parseAstAsync node_modules/rollup/dist/es/shared/parseAst.js:2094:106
+ ❯ ssrTransformScript node_modules/vite/dist/node/chunks/config.js:15374:9
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22701:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  tests/components/GameResult.test.js [ tests/components/GameResult.test.js ]
+RollupError: Parse failure: Expression expected
+At file: /tests/components/GameResult.test.js:22:13
+  File: /tests/components/GameResult.test.js:22:13
+  20 |          dealerHand: { value: 18 }
+  21 |        }
+  22 |        render(<GameResult game={game} onPlayAgain={() => {}} />)
+     |                                    ^
+  23 |  
+  24 |        expect(screen.getByText(/win|won/i)).toBeInTheDocument()
+ ❯ getRollupError node_modules/rollup/dist/es/shared/parseAst.js:402:41
+ ❯ convertProgram node_modules/rollup/dist/es/shared/parseAst.js:1108:26
+ ❯ parseAstAsync node_modules/rollup/dist/es/shared/parseAst.js:2094:106
+ ❯ ssrTransformScript node_modules/vite/dist/node/chunks/config.js:15374:9
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22701:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  tests/components/GameTable.test.js [ tests/components/GameTable.test.js ]
+RollupError: Parse failure: Expression expected
+At file: /tests/components/GameTable.test.js:35:13
+  File: /tests/components/GameTable.test.js:35:13
+  33 |        }
+  34 |  
+  35 |        render(<GameTable game={game} dealerHidden={false} />)
+     |                                                 ^
+  36 |        expect(screen.getByText(/dealer/i)).toBeInTheDocument()
+  37 |      })
+ ❯ getRollupError node_modules/rollup/dist/es/shared/parseAst.js:402:41
+ ❯ convertProgram node_modules/rollup/dist/es/shared/parseAst.js:1108:26
+ ❯ parseAstAsync node_modules/rollup/dist/es/shared/parseAst.js:2094:106
+ ❯ ssrTransformScript node_modules/vite/dist/node/chunks/config.js:15374:9
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22701:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/hooks/useGameState.test.js > useGameState Hook > hit() > adds card to player hand
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/hooks/useGameState.test.js:209:72
+    207|         result.current.hit()
+    208|       })
+    209|       expect(result.current.state.currentGame.playerHand.cards.length)…
+       |                                                                        ^
+    210|     })
+    211| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  tests/hooks/useGameState.test.js > useGameState Hook > hit() > removes card from deck
+AssertionError: expected 48 to be less than 48
+ ❯ tests/hooks/useGameState.test.js:234:54
+    232|         result.current.hit()
+    233|       })
+    234|       expect(result.current.state.deck.cards.length).toBeLessThan(befo…
+       |                                                      ^
+    235|     })
+    236| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  tests/hooks/useGameState.test.js > useGameState Hook > hit() > stays in playerTurn if not bust
+AssertionError: expected [ 'playerTurn', 'dealerTurn' ] to include 'dealing'
+ ❯ tests/hooks/useGameState.test.js:246:44
+    244|         result.current.hit()
+    245|       })
+    246|       expect(['playerTurn', 'dealerTurn']).toContain(result.current.st…
+       |                                            ^
+    247|     })
+    248| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  tests/hooks/useGameState.test.js > useGameState Hook > hit() > auto-stands if player busts
+AssertionError: expected [ 'dealerTurn', 'complete' ] to include 'dealing'
+ ❯ tests/hooks/useGameState.test.js:261:42
+    259|       }
+    260|       // Should transition to dealerTurn or complete
+    261|       expect(['dealerTurn', 'complete']).toContain(result.current.stat…
+       |                                          ^
+    262|     })
+    263|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+ FAIL  tests/hooks/useGameState.test.js > useGameState Hook > restartSession(initialBankroll) > resets initialBankroll
+AssertionError: expected 1000 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 1000
+
+ ❯ tests/hooks/useGameState.test.js:441:52
+    439|         result.current.restartSession(500)
+    440|       })
+    441|       expect(result.current.state.initialBankroll).toBe(500)
+       |                                                    ^
+    442|     })
+    443| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > saveSession(sessionId, sessionData) > saves session to localStorage
+AssertionError: expected undefined to be truthy
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ tests/unit/storageService.test.js:40:22
+     38|       saveSession(mockSessionId, mockSessionData)
+     39|       const stored = localStorage.getItem(`blackjack_session_${mockSes…
+     40|       expect(stored).toBeTruthy()
+       |                      ^
+     41|     })
+     42| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > saveSession(sessionId, sessionData) > stores data under blackjack_session_[sessionId] key
+AssertionError: expected undefined to be truthy
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ tests/unit/storageService.test.js:46:41
+     44|       saveSession(mockSessionId, mockSessionData)
+     45|       const key = `blackjack_session_${mockSessionId}`
+     46|       expect(localStorage.getItem(key)).toBeTruthy()
+       |                                         ^
+     47|     })
+     48| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > saveSession(sessionId, sessionData) > converts object to JSON string
+SyntaxError: "undefined" is not valid JSON
+ ❯ tests/unit/storageService.test.js:52:27
+     50|       saveSession(mockSessionId, mockSessionData)
+     51|       const stored = localStorage.getItem(`blackjack_session_${mockSes…
+     52|       const parsed = JSON.parse(stored)
+       |                           ^
+     53|       expect(parsed).toEqual(mockSessionData)
+     54|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > saveSession(sessionId, sessionData) > preserves all session data properties
+SyntaxError: "undefined" is not valid JSON
+ ❯ tests/unit/storageService.test.js:59:27
+     57|       saveSession(mockSessionId, mockSessionData)
+     58|       const stored = localStorage.getItem(`blackjack_session_${mockSes…
+     59|       const parsed = JSON.parse(stored)
+       |                           ^
+     60|       expect(parsed.bankroll).toBe(mockSessionData.bankroll)
+     61|       expect(parsed.stats).toEqual(mockSessionData.stats)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > saveSession(sessionId, sessionData) > overwrites existing session with same ID
+SyntaxError: "undefined" is not valid JSON
+ ❯ tests/unit/storageService.test.js:69:19
+     67| 
+     68|       saveSession(mockSessionId, firstData)
+     69|       expect(JSON.parse(localStorage.getItem(`blackjack_session_${mock…
+       |                   ^
+     70| 
+     71|       saveSession(mockSessionId, secondData)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > saveSession(sessionId, sessionData) > handles complex nested objects
+SyntaxError: "undefined" is not valid JSON
+ ❯ tests/unit/storageService.test.js:89:27
+     87|       saveSession(mockSessionId, complexData)
+     88|       const stored = localStorage.getItem(`blackjack_session_${mockSes…
+     89|       const parsed = JSON.parse(stored)
+       |                           ^
+     90| 
+     91|       expect(parsed.hands.length).toBe(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > loadSession(sessionId) > returns null if session does not exist
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:99:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > loadSession(sessionId) > returns parsed session data if exists
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:105:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > loadSession(sessionId) > parses JSON string back to object
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:111:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > loadSession(sessionId) > retrieves correct session data among multiple sessions
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:123:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > loadSession(sessionId) > returns null for deleted session
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:133:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > loadSession(sessionId) > handles complex nested objects correctly
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:144:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > deleteSession(sessionId) > removes session from localStorage
+AssertionError: expected undefined to be truthy
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ tests/unit/storageService.test.js:154:74
+    152|     it('removes session from localStorage', () => {
+    153|       saveSession(mockSessionId, mockSessionData)
+    154|       expect(localStorage.getItem(`blackjack_session_${mockSessionId}`…
+       |                                                                          ^
+    155| 
+    156|       deleteSession(mockSessionId)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > deleteSession(sessionId) > subsequent load returns null
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:163:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > deleteSession(sessionId) > deletes correct session among multiple
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:176:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > deleteSession(sessionId) > uses correct key format for deletion
+AssertionError: expected undefined to be null
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ tests/unit/storageService.test.js:189:41
+    187| 
+    188|       deleteSession(mockSessionId)
+    189|       expect(localStorage.getItem(key)).toBeNull()
+       |                                         ^
+    190|     })
+    191|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > integration scenarios > save → load → modify → save → load cycle
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:198:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > integration scenarios > handles session persistence across multiple reads
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:211:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/30]⎯
+
+ FAIL  tests/unit/storageService.test.js > storageService > integration scenarios > multiple sessions remain independent
+SyntaxError: "undefined" is not valid JSON
+ ❯ loadSession src/services/storageService.js:43:15
+     41|   }
+     42| 
+     43|   return JSON.parse(jsonString)
+       |               ^
+     44| }
+     45| 
+ ❯ tests/unit/storageService.test.js:225:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/30]⎯
+
+
+[2m Test Files [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[31m24 failed[39m[22m[2m | [22m[1m[32m167 passed[39m[22m[90m (191)[39m
+[2m   Start at [22m 17:45:49
+[2m   Duration [22m 1.45s[2m (transform 389ms, setup 2.65s, import 468ms, tests 112ms, environment 11.14s)[22m
+
