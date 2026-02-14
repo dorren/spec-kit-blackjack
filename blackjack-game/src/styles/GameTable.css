@@ -1,0 +1,85 @@
+/* GameTable.css - Game table layout styles */
+
+.game-table {
+  width: 100%;
+  max-width: 800px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 40px;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 2px solid #4CAF50;
+}
+
+.hand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+.dealer-section {
+  border: 2px solid #ff9800;
+}
+
+.player-section {
+  border: 2px solid #4CAF50;
+}
+
+.hand-title {
+  margin: 0;
+  font-size: 1.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hand-cards {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 130px;
+  align-items: center;
+}
+
+.hand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  font-size: 0.95em;
+}
+
+.hand-value {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.hand-value .value {
+  font-size: 1.3em;
+  color: #4CAF50;
+  margin-left: 10px;
+}
+
+.hand-status {
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #ffeb3b;
+}
+
+.status-bust {
+  color: #f44336;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-blackjack {
+  color: #4CAF50;
+  font-weight: bold;
+  text-transform: uppercase;
+}
