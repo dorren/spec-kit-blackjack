@@ -18,6 +18,12 @@ export default function GameTable({ game, dealerHidden = false }) {
 
   return (
     <div className="game-table">
+      {/* Bet Display */}
+      <div className="bet-display">
+        <span className="bet-label">Current Bet:</span>
+        <span className="bet-amount">${game.betAmount}</span>
+      </div>
+
       {/* Dealer section */}
       <div className="hand-section dealer-section">
         <h3 className="hand-title">Dealer</h3>

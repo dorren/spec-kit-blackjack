@@ -32,6 +32,11 @@ export default function GameResult({ game, onPlayAgain }) {
       </div>
 
       <div className="result-details">
+        <div className="bet-recap">
+          <span>You bet:</span>
+          <span className="bet-amount">${game.betAmount}</span>
+        </div>
+
         <div className="hands-comparison">
           <div className="hand-result">
             <h4>Your Hand</h4>

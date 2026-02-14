@@ -50,19 +50,27 @@
 .bet-input {
   padding: 10px;
   font-size: 1em;
-  border: 2px solid #ddd;
+  background: #fff;
+  color: #000;
+  border: 2px solid #999;
   border-radius: 4px;
   transition: border-color 0.3s ease;
+}
+
+.bet-input::placeholder {
+  color: #999;
 }
 
 .bet-input:focus {
   outline: none;
   border-color: #4CAF50;
+  background: #fff;
 }
 
 .preset-buttons {
   display: flex;
   gap: 10px;
+  width: 100%;
 }
 
 .preset-button {
@@ -70,7 +78,8 @@
   padding: 10px;
   font-size: 0.95em;
   background: #f0f0f0;
-  border: 2px solid #ddd;
+  color: #333;
+  border: 2px solid #999;
   border-radius: 4px;
   cursor: pointer;
   font-weight: bold;
@@ -80,6 +89,7 @@
 .preset-button:hover:not(:disabled) {
   background: #e0e0e0;
   border-color: #4CAF50;
+  color: #000;
 }
 
 .preset-button:disabled {
