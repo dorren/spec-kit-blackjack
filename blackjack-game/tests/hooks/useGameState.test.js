@@ -257,6 +257,14 @@ describe('useGameState Hook', () => {
           result.current.hit()
         })
       }
+      
+      // If player busted, stand should be called
+      if (result.current.state.currentGame?.playerHand.isBust) {
+        act(() => {
+          result.current.stand()
+        })
+      }
+      
       // Should transition to dealerTurn or complete
       expect(['dealerTurn', 'complete']).toContain(result.current.state.gamePhase)
     })

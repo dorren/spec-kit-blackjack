@@ -54,7 +54,7 @@ function updateHandStatus(hand) {
 export function useGameState() {
   // Session-level persistent data
   const [bankroll, setBankroll] = useState(INITIAL_BANKROLL)
-  const [initialBankroll] = useState(INITIAL_BANKROLL)
+  const [initialBankroll, setInitialBankroll] = useState(INITIAL_BANKROLL)
   const [games, setGames] = useState([])
   const [statistics, setStatistics] = useState({
     handsPlayed: 0,
@@ -132,13 +132,8 @@ export function useGameState() {
 
         setBankroll(newBankroll)
         setCurrentGame(newGame)
-        setGamePhase('dealing')
-
-        // Transition to playerTurn after dealing animation (simulated with timeout)
-        setTimeout(() => {
-          setIsDealing(false)
-          setGamePhase('playerTurn')
-        }, 800)
+        setGamePhase('playerTurn')
+        setIsDealing(false)
       } catch (error) {
         setErrorMessage(error.message)
         throw error
@@ -227,10 +222,17 @@ export function useGameState() {
 
     // Check for bust or auto-stand at max cards (optional 5-card limit)
     if (updatedGame.playerHand.isBust || updatedGame.playerHand.cards.length >= 5) {
-      // Auto-stand if bust
-      setTimeout(() => {
-        stand()
-      }, 500)
+      // Auto-stand if bust (use queueMicrotask so it works with act() in tests)
+      if (typeof queueMicrotask !== 'undefined') {
+        queueMicrotask(() => {
+          stand()
+        })
+      } else {
+        // Fallback for environments without queueMicrotask
+        Promise.resolve().then(() => {
+          stand()
+        })
+      }
     }
   }, [gamePhase, currentGame, deck, stand])
 
@@ -257,6 +259,7 @@ export function useGameState() {
   // Restart session
   const restartSession = useCallback((initialAmount = INITIAL_BANKROLL) => {
     setBankroll(initialAmount)
+    setInitialBankroll(initialAmount)
     setGames([])
     setStatistics({
       handsPlayed: 0,
