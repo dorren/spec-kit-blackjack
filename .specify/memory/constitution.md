@@ -1,50 +1,52 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Spec-Kit Blackjack Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Specification-First Development
+Every feature or change MUST begin with a formal specification document. Specifications MUST include: clear acceptance criteria, design rationale, affected components, and stakeholder sign-off. Implementation begins only after specification is approved and no changes proceed without specification updates.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Test-Driven Validation (NON-NEGOTIABLE)
+Test cases MUST be written and approved BEFORE implementation code is written. Red-Green-Refactor cycle is strictly enforced: tests fail → implementation → tests pass → refactor. All code changes require corresponding test coverage. Acceptance tests validate specification compliance.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Planning and Task Breakdown
+Every initiative MUST follow the Spec-Kit planning workflow: analyze requirements → create detailed plan with milestones → break into discrete tasks → assign ownership. Plans document dependencies, risks, and resource estimates. Ad-hoc work without formal planning is prohibited.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Clarity and Documentation
+All code MUST be accompanied by clear comments explaining intent and design decisions. Specification documents serve as the source of truth. Documentation updates are non-optional when behavior changes. Examples and usage patterns MUST be provided for public interfaces.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Iterative Review and Validation
+All deliverables undergo multi-stage review: specification review (validation of requirements), implementation review (code quality and test coverage), and integration validation (end-to-end testing). Feedback loops are incorporated into task workflow. No code merges without passing all validation gates.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+The project follows the Spec-Kit workflow framework with six core phases:
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+1. **Clarify**: Define requirements and gather stakeholder input
+2. **Plan**: Create detailed implementation plans with task breakdown
+3. **Specify**: Write formal specification documents with acceptance criteria
+4. **Implement**: Execute tasks following Test-Driven Development
+5. **Validate**: Execute integration testing and specification compliance checks
+6. **Review**: Conduct multi-level review before integration
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Each phase is tracked using Spec-Kit task management with clear ownership and acceptance criteria.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes all other practices and guidance documents. All team members, agents, and automated systems MUST verify compliance with these core principles in every action.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Procedure:**
+- All proposed amendments MUST document: rationale for change, affected principles, migration plan for existing work
+- Amendments require explicit approval and documentation before implementation
+- Version MUST increment following semantic versioning rules
+- All deprecated practices MUST be clearly marked with sunset dates
+
+**Compliance Verification:**
+- All pull requests and code reviews MUST verify Constitution compliance
+- Specification documents MUST be present before implementation begins
+- Test coverage MUST meet project standards (tracked during implementation)
+- Planning documents MUST exist for all non-trivial work
+
+**Guidance Integration:**
+Runtime development guidance is documented in agent prompt files located in `.github/prompts/` directory. These prompts provide implementation details but MUST NOT contradict this Constitution.
+
+**Version**: 1.0.0 | **Ratified**: 2026-02-14 | **Last Amended**: 2026-02-14

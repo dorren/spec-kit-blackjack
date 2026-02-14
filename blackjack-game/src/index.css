@@ -1,0 +1,99 @@
+/* Global Styles for Blackjack Game */
+
+:root {
+  --primary-color: #2c5f2d;
+  --secondary-color: #20a528;
+  --text-color: #ffffff;
+  --background-color: #0a3d0a;
+  --border-color: #1a5f1b;
+  --btn-hover-color: #1a3f1b;
+  --warning-color: #dc2626;
+  --success-color: #16a34a;
+  --neutral-color: #6b7280;
+  --card-back-color: #d97706;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+h1, h2, h3 {
+  margin-bottom: 1rem;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--primary-color);
+  box-shadow: var(--shadow);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background-color: var(--neutral-color);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input {
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(32, 165, 40, 0.1);
+}
+
+.success {
+  color: var(--success-color);
+}
+
+.error {
+  color: var(--warning-color);
+}
+
+.neutral {
+  color: var(--neutral-color);
+}
+
