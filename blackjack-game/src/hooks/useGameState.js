@@ -7,8 +7,8 @@
  * Reference: specs/001-blackjack-game/contracts/react-contracts.md
  */
 
-import { useState, useCallback, useEffect } from 'react'
-import { createDeck, createCard } from '../services/cardService'
+import { useState, useCallback } from 'react'
+import { createDeck } from '../services/cardService'
 import { shuffle, dealCard, needsReshuffle } from '../services/deckService'
 import { calculateHandValue, isBlackjack, isBust } from '../services/handService'
 import { determineWinner, calculatePayout, shouldDealerHit } from '../services/gameRulesService'
@@ -147,58 +147,43 @@ export function useGameState() {
     [bankroll, deck, validateBet]
   )
 
-  // Hit - add card to player hand
-  const hit = useCallback(() => {
-    if (gamePhase !== 'playerTurn' || !currentGame) return
-
-    const card = dealCard(deck)
-    currentGame.playerHand.cards.push(card)
-    updateHandStatus(currentGame.playerHand)
-
-    setCurrentGame({ ...currentGame })
-
-    // Check for bust or auto-stand at max cards (optional 5-card limit)
-    if (currentGame.playerHand.isBust || currentGame.playerHand.cards.length >= 5) {
-      // Auto-stand if bust
-      setTimeout(() => {
-        stand()
-      }, 500)
-    }
-  }, [gamePhase, currentGame, deck])
-
   // Stand - end player turn, start dealer play
   const stand = useCallback(() => {
     if (!currentGame) return
 
-    currentGame.playerHand.status = 'stand'
+    // Create updated game object instead of mutating
+    const updatedGame = { ...currentGame }
+    updatedGame.playerHand = { ...updatedGame.playerHand }
+    updatedGame.dealerHand = { ...updatedGame.dealerHand }
+
+    updatedGame.playerHand.status = 'stand'
 
     // Play dealer hand
-    let dealerCard = currentGame.dealerHand.cards[1]
-    while (shouldDealerHit(currentGame.dealerHand.value)) {
+    while (shouldDealerHit(updatedGame.dealerHand.value)) {
       const newCard = dealCard(deck)
-      currentGame.dealerHand.cards.push(newCard)
-      updateHandStatus(currentGame.dealerHand)
+      updatedGame.dealerHand.cards.push(newCard)
+      updateHandStatus(updatedGame.dealerHand)
     }
 
     // Dealer auto-bust check
-    if (isBust(currentGame.dealerHand.cards)) {
-      currentGame.dealerHand.status = 'bust'
+    if (isBust(updatedGame.dealerHand.cards)) {
+      updatedGame.dealerHand.status = 'bust'
     } else {
-      currentGame.dealerHand.status = 'stand'
+      updatedGame.dealerHand.status = 'stand'
     }
 
     // Determine winner
     const result = determineWinner(
-      currentGame.playerHand.value,
-      currentGame.dealerHand.value,
-      currentGame.playerHand.isBust,
-      currentGame.dealerHand.isBust
+      updatedGame.playerHand.value,
+      updatedGame.dealerHand.value,
+      updatedGame.playerHand.isBust,
+      updatedGame.dealerHand.isBust
     )
 
-    const payout = calculatePayout(currentGame.betAmount, result, currentGame.playerHand.isBlackjack)
+    const payout = calculatePayout(updatedGame.betAmount, result, updatedGame.playerHand.isBlackjack)
 
-    currentGame.result = result
-    currentGame.payout = payout
+    updatedGame.result = result
+    updatedGame.payout = payout
 
     // Update bankroll with payout
     setBankroll((prev) => prev + payout)
@@ -224,9 +209,30 @@ export function useGameState() {
       return updated
     })
 
-    setCurrentGame({ ...currentGame })
+    setCurrentGame(updatedGame)
     setGamePhase('complete')
   }, [currentGame, deck])
+
+  // Hit - add card to player hand
+  const hit = useCallback(() => {
+    if (gamePhase !== 'playerTurn' || !currentGame) return
+
+    const card = dealCard(deck)
+    const updatedGame = { ...currentGame }
+    updatedGame.playerHand = { ...updatedGame.playerHand }
+    updatedGame.playerHand.cards = [...updatedGame.playerHand.cards, card]
+    updateHandStatus(updatedGame.playerHand)
+
+    setCurrentGame(updatedGame)
+
+    // Check for bust or auto-stand at max cards (optional 5-card limit)
+    if (updatedGame.playerHand.isBust || updatedGame.playerHand.cards.length >= 5) {
+      // Auto-stand if bust
+      setTimeout(() => {
+        stand()
+      }, 500)
+    }
+  }, [gamePhase, currentGame, deck, stand])
 
   // New hand - reset for next game
   const newHand = useCallback(() => {
